@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hierarchical-bayes"
+version = "0.1.0"
+description = "Partial pooling for noisy per-group estimates — empirical Bayes core, optional MCMC, plain-language narration."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Kostas Kazakos" }]
+keywords = [
+    "hierarchical-bayes",
+    "partial-pooling",
+    "empirical-bayes",
+    "ux-research",
+    "segmentation",
+    "maxdiff",
+    "shrinkage",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.10",
+    "click>=8.1",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+mcmc = ["pymc>=5.10", "arviz>=0.17"]
+llm = ["dspy>=2.5", "litellm>=1.40"]
+openai = ["dspy>=2.5", "litellm>=1.40", "openai>=1.0"]
+anthropic = ["dspy>=2.5", "litellm>=1.40", "anthropic>=0.40"]
+gemini = ["dspy>=2.5", "litellm>=1.40", "google-generativeai>=0.8"]
+ui = ["streamlit>=1.30", "altair>=5.0", "pandas>=2.0"]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+hbayes = "hbayes.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/kgkazakos/hierarchical-bayes"
+Repository = "https://github.com/kgkazakos/hierarchical-bayes"
+
+[tool.setuptools.packages.find]
+include = ["hbayes*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+markers = [
+    "mcmc: tests that require the optional PyMC engine",
+    "llm: tests that require an optional LLM backend",
+]
