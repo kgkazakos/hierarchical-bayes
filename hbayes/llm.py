@@ -9,7 +9,7 @@ Backends (LiteLLM model strings), each behind an optional extra::
 
     pip install hierarchical-bayes[openai]      # openai/gpt-4o-mini
     pip install hierarchical-bayes[anthropic]   # anthropic/claude-sonnet-4-6
-    pip install hierarchical-bayes[gemini]      # gemini/gemini-2.0-flash
+    pip install hierarchical-bayes[gemini]      # gemini/gemini-3.6-flash
 """
 
 from __future__ import annotations
