@@ -38,7 +38,7 @@ mcmc = ["pymc>=5.10", "arviz>=0.17"]
 llm = ["dspy>=2.5", "litellm>=1.40"]
 openai = ["dspy>=2.5", "litellm>=1.40", "openai>=1.0"]
 anthropic = ["dspy>=2.5", "litellm>=1.40", "anthropic>=0.40"]
-gemini = ["dspy>=2.5", "litellm>=1.40", "google-generativeai>=0.8"]
+gemini = ["dspy>=2.5", "litellm>=1.40", "google-genai>=2.34.0"]
 ui = ["streamlit>=1.30", "altair>=5.0", "pandas>=2.0"]
 dev = ["pytest>=7.4", "ruff>=0.4"]
 
